@@ -1,5 +1,5 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,7 +8,19 @@
 <meta property="og:title" content="Ararat Summit Energy">
 <meta property="og:description" content="Petroleum, traded from the summit. Tar &amp; Asphalt · Crude Oil · Refined Petroleum Products. DMCC, Dubai.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="assets/hero-poster-1600.webp">
+<meta property="og:site_name" content="Ararat Summit Energy">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://araratsummitenergy.com/">
+<!-- og:image must be an absolute URL; a relative path silently breaks link previews -->
+<meta property="og:image" content="https://araratsummitenergy.com/assets/hero-poster-1600.webp">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="An oil tanker at golden hour on dark open ocean">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ararat Summit Energy">
+<meta name="twitter:description" content="Petroleum, traded from the summit. Tar &amp; Asphalt · Crude Oil · Refined Petroleum Products. DMCC, Dubai.">
+<meta name="twitter:image" content="https://araratsummitenergy.com/assets/hero-poster-1600.webp">
+<link rel="canonical" href="https://araratsummitenergy.com/">
 <meta name="theme-color" content="#14110F">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M6 54 26 20l8 13 6-9 18 30z' fill='none' stroke='%23C9A84C' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M32 4l2.2 5 5 2.2-5 2.2-2.2 5-2.2-5-5-2.2 5-2.2z' fill='%23E3CD8A'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,7 +40,9 @@
   --ink-soft:#191512;
   --cream:#FAF6EF;
   --cream-dim:#B9AE9E;
-  --cream-faint:#7E7264;
+  /* #7E7264 measured 4.01:1 on --ink, below the 4.5:1 WCAG AA floor for body text.
+     #8A7E6F measures 4.74:1 while keeping the muted, instrument-panel tone. */
+  --cream-faint:#8A7E6F;
   --gold:#C9A84C;
   --gold-light:#E3CD8A;
   --rule:rgba(201,168,76,.20);
@@ -257,6 +271,14 @@ a:focus-visible,button:focus-visible{outline:1px solid var(--gold);outline-offse
   will-change:transform;
   transform:translate3d(var(--px,0px),var(--py,0px),0);
 }
+/* solid identity mark; only rendered in the architectural regime (see media query) */
+.hero__mark{
+  display:none;
+  width:clamp(84px,7vw,110px);margin:0 auto clamp(18px,2.4vh,30px);
+  opacity:0;animation:markIn 1.8s var(--ease) .25s forwards;
+}
+.hero__mark svg{width:100%;height:auto;display:block}
+@keyframes markIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .hero__wordmark{
   font-family:var(--display);font-weight:600;
   font-size:clamp(10px,1.35vw,14px);
@@ -318,6 +340,46 @@ a:focus-visible,button:focus-visible{outline:1px solid var(--gold);outline-offse
   }
 }
 @keyframes cue{0%{top:-45%}70%,100%{top:100%}}
+
+/* ============================================================
+   CREDENTIALS STRIP — instrument panel, not a banner
+   Hard facts a counterparty can verify, immediately below the hero.
+   ============================================================ */
+.creds{
+  position:relative;
+  background:var(--ink);
+  border-bottom:1px solid var(--rule-soft);
+  padding:clamp(42px,6vh,72px) 0 clamp(44px,6vh,74px);
+}
+.creds__grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:1px;background:var(--rule-soft);
+  border-top:1px solid var(--rule-soft);
+  border-bottom:1px solid var(--rule-soft);
+}
+.creds__cell{
+  background:var(--ink);
+  padding:clamp(18px,2vw,26px) clamp(16px,1.8vw,24px);
+  display:flex;flex-direction:column;gap:9px;
+}
+.creds__k{
+  font-family:var(--sans);font-weight:500;
+  font-size:9px;letter-spacing:.26em;text-transform:uppercase;
+  color:var(--gold);
+}
+.creds__v{
+  font-family:var(--sans);font-weight:300;
+  font-size:13px;line-height:1.55;letter-spacing:.01em;
+  color:var(--cream-dim);
+  font-variant-numeric:tabular-nums;
+}
+@media (max-width:1023px){ .creds__grid{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:519px){
+  .creds__grid{grid-template-columns:1fr}
+  .creds__cell{flex-direction:row;align-items:baseline;justify-content:space-between;gap:16px}
+  .creds__k{flex:0 0 auto}
+  .creds__v{text-align:right}
+}
 
 /* ============================================================
    SECTIONS
@@ -469,9 +531,13 @@ h2{
   border-top:1px solid var(--rule-soft);border-bottom:1px solid var(--rule-soft);
 }
 .contact__cell{background:var(--ink);padding:clamp(28px,3.4vw,46px) clamp(20px,2.4vw,34px)}
-.contact__k{
+/* The compound selector is required: `.contact__cell p` below is more specific than a
+   lone `.contact__k`, so without it the registered-detail labels render as body copy. */
+.contact__k,
+.contact__cell p.contact__k{
   font-family:var(--display);font-size:10px;font-weight:600;
-  letter-spacing:.3em;color:var(--gold);margin-bottom:20px;
+  letter-spacing:.3em;line-height:1.5;color:var(--gold);
+  text-transform:uppercase;margin-bottom:20px;
 }
 .contact__cell p,.contact__cell a{font-size:15.5px;line-height:1.72;color:var(--cream-dim)}
 .contact__cell a{transition:color .8s var(--ease)}
@@ -630,7 +696,7 @@ footer{border-top:1px solid var(--rule-soft);padding:clamp(56px,9vh,96px) var(--
   font-size:11px;letter-spacing:.42em;text-indent:.42em;color:var(--gold);
 }
 .footer__meta{margin-top:26px;font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--cream-faint);font-variant-numeric:tabular-nums}
-.footer__c{margin-top:10px;font-size:11.5px;color:#4E443B}
+.footer__c{margin-top:10px;font-size:11.5px;color:var(--cream-faint)}
 
 /* ============================================================
    RESPONSIVE
@@ -639,10 +705,13 @@ footer{border-top:1px solid var(--rule-soft);padding:clamp(56px,9vh,96px) var(--
    ============================================================ */
 
 /* ---- crown regime: keep the mark legible on small screens ---- */
+/* Crown regime: the emblem already sits directly above the wordmark, so IT is the
+   crisp mark — carried at full opacity. The separate .hero__mark stays hidden here
+   so the identity appears exactly once. */
 @media (max-width:1023px){
-  .ridge{opacity:.75;stroke-width:1.5}
-  .ridge-inner{opacity:.42}
-  .contour{opacity:.14}
+  .ridge{opacity:1;stroke-width:1.5}
+  .ridge-inner{opacity:.6}
+  .contour{opacity:.16}
 }
 
 /* ---- grids ---- */
@@ -682,12 +751,19 @@ footer{border-top:1px solid var(--rule-soft);padding:clamp(56px,9vh,96px) var(--
        star clear of the wordmark. Paired with the padding-top below, the star clears at
        every tested height (800/820/900/1080/1440) with room to spare. */
     width:min(92vw,1080px,100dvh);
-    transform:translate(-50%,-60%) translate3d(var(--px,0px),var(--py,0px),0);
+    /* -45%: drops the architectural apex BELOW the crisp mark, so it rises behind the
+       headline instead of cutting through the identity. Clears at every tested height. */
+    transform:translate(-50%,-45%) translate3d(var(--px,0px),var(--py,0px),0);
   }
   .hero__type{padding-top:clamp(120px,20dvh,240px)}
-  .ridge{opacity:.62;stroke-width:1.3}
-  .ridge-inner{opacity:.32}
-  .contour{opacity:.09}
+  /* 0.78: reads as identity rather than wallpaper, while still sitting behind the type */
+  .ridge{opacity:.78;stroke-width:1.35}
+  .ridge-inner{opacity:.42}
+  .contour{opacity:.11}
+  /* the crisp, solid mark — shown once, immediately above the wordmark */
+  .hero__mark{display:block}
+  /* ...and the background layer drops its star so only one appears */
+  .hero__emblem .star{display:none}
 }
 
 /* ---- short viewports (landscape phone / tablet): compress everything ---- */
@@ -751,12 +827,22 @@ footer{border-top:1px solid var(--rule-soft);padding:clamp(56px,9vh,96px) var(--
       <path class="contour" pathLength="1" d="M2 232C86 228 140 188 185 140c44 46 86 70 122 56s62-22 91-10"/>
       <path class="ridge-inner" pathLength="1" d="M185 78l50 84-32 48"/>
       <path class="ridge" pathLength="1" d="M16 238 185 78l55 84 46-38 98 114"/>
+      <!-- In the crown regime this emblem IS the identity, so it carries the star.
+           In the architectural regime the star is hidden here and the crisp mark above
+           the wordmark carries it instead, so the identity reads exactly once. -->
       <path class="star" d="M185 6l5.8 13.6L204 24l-13.2 4.4L185 42l-5.8-13.6L166 24l13.2-4.4z"/>
     </svg>
   </div>
 
   <!-- Layer 3 — type -->
   <div class="hero__type" id="type" data-depth="52">
+    <span class="hero__mark" aria-hidden="true">
+      <svg viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path class="star" d="M185 6l5.8 13.6L204 24l-13.2 4.4L185 42l-5.8-13.6L166 24l13.2-4.4z"/>
+        <path d="M16 238 185 78l55 84 46-38 98 114" fill="none" stroke="#C9A84C" stroke-width="11"
+              stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>
+    </span>
     <p class="hero__wordmark">ARARAT SUMMIT ENERGY</p>
     <h1 class="hero__h1" id="h1" aria-label="Petroleum, traded from the summit."></h1>
     <p class="hero__tag">Tar&nbsp;&amp;&nbsp;Asphalt&nbsp; ·&nbsp; Crude&nbsp;Oil&nbsp; ·&nbsp; Refined&nbsp;Petroleum&nbsp;Products</p>
@@ -776,6 +862,46 @@ footer{border-top:1px solid var(--rule-soft);padding:clamp(56px,9vh,96px) var(--
 
 <main>
 
+<!-- ============ CREDENTIALS ============ -->
+<section class="creds" aria-label="Credentials and terms of trade">
+  <div class="wrap">
+    <div class="creds__grid">
+      <div class="creds__cell rise">
+        <span class="creds__k">Status</span>
+        <span class="creds__v">DMCC-licensed petroleum trading house</span>
+      </div>
+      <div class="creds__cell rise" data-d="1">
+        <span class="creds__k">Jurisdiction</span>
+        <span class="creds__v">Dubai, U.A.E.</span>
+      </div>
+      <div class="creds__cell rise" data-d="2">
+        <span class="creds__k">Licence</span>
+        <span class="creds__v">DMCC-995887</span>
+      </div>
+      <div class="creds__cell rise" data-d="3">
+        <span class="creds__k">Registration</span>
+        <span class="creds__v">DMCC203395</span>
+      </div>
+      <div class="creds__cell rise">
+        <span class="creds__k">Products</span>
+        <span class="creds__v">Crude oil, fuel oil, gasoil, tar &amp; asphalt</span>
+      </div>
+      <div class="creds__cell rise" data-d="1">
+        <span class="creds__k">Structure</span>
+        <span class="creds__v">Back-to-back structure</span>
+      </div>
+      <div class="creds__cell rise" data-d="2">
+        <span class="creds__k">Inspection</span>
+        <span class="creds__v">Independent inspection before settlement</span>
+      </div>
+      <div class="creds__cell rise" data-d="3">
+        <span class="creds__k">Settlement</span>
+        <span class="creds__v">By documentary letter of credit</span>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ I — WHAT WE TRADE ============ -->
 <section class="sec trade" id="trade" aria-labelledby="tradeH" data-stage="0" data-alt="1200">
   <div class="wrap">
@@ -785,7 +911,7 @@ footer{border-top:1px solid var(--rule-soft);padding:clamp(56px,9vh,96px) var(--
       <span class="eyebrow__rule"></span>
     </div>
     <h2 id="tradeH" class="rise" data-d="1">Four products. One standard of execution.</h2>
-    <p class="lede rise" data-d="2">A focused book of physical petroleum, contracted and settled from the DMCC free zone — quietly, precisely, and on time.</p>
+    <p class="lede rise" data-d="2">Physical petroleum, contracted and settled from the DMCC free zone — quietly, precisely, and to specification.</p>
 
     <div class="trade__grid">
       <article class="card rise" data-d="1">
@@ -795,7 +921,7 @@ footer{border-top:1px solid var(--rule-soft);padding:clamp(56px,9vh,96px) var(--
         <div class="card__body">
           <p class="card__idx">01</p>
           <h3 class="card__t">CRUDE OIL</h3>
-          <p class="card__x">Sourced against firm demand and moved on negotiated terms — cargo by cargo, basin by basin.</p>
+          <p class="card__x">Sourced against firm demand, on negotiated terms — cargo by cargo, basin by basin.</p>
         </div>
       </article>
 
@@ -806,7 +932,7 @@ footer{border-top:1px solid var(--rule-soft);padding:clamp(56px,9vh,96px) var(--
         <div class="card__body">
           <p class="card__idx">02</p>
           <h3 class="card__t">FUEL OIL</h3>
-          <p class="card__x">Residual grades for power and marine buyers, held in terminal storage and delivered to specification.</p>
+          <p class="card__x">Residual grades for power and marine buyers, held in terminal storage and delivered against specification.</p>
         </div>
       </article>
 
@@ -817,7 +943,7 @@ footer{border-top:1px solid var(--rule-soft);padding:clamp(56px,9vh,96px) var(--
         <div class="card__body">
           <p class="card__idx">03</p>
           <h3 class="card__t">GASOIL</h3>
-          <p class="card__x">Middle distillates for industry and transport, traded against recognised international specifications.</p>
+          <p class="card__x">Middle distillates for industry and transport, contracted against recognised international specifications.</p>
         </div>
       </article>
 
@@ -828,7 +954,7 @@ footer{border-top:1px solid var(--rule-soft);padding:clamp(56px,9vh,96px) var(--
         <div class="card__body">
           <p class="card__idx">04</p>
           <h3 class="card__t">TAR &amp; ASPHALT</h3>
-          <p class="card__x">Bitumen and tar for roadworks and industry — the black cargo that built our book, still at its centre.</p>
+          <p class="card__x">Bitumen and tar for roadworks and industry — the black cargo at the centre of the house.</p>
         </div>
       </article>
     </div>
@@ -851,7 +977,7 @@ footer{border-top:1px solid var(--rule-soft);padding:clamp(56px,9vh,96px) var(--
       <span class="eyebrow__rule"></span>
     </div>
     <h2 id="opsH" class="rise" data-d="1">From refinery gate to discharge port.</h2>
-    <p class="lede rise" data-d="2">We keep the chain short and the counterparties known — storage, freight and settlement handled by one desk.</p>
+    <p class="lede rise" data-d="2">The chain is kept short and the counterparties known — storage, freight and settlement handled by one desk.</p>
 
     <div class="ops__cols">
       <div class="ops__col rise" data-d="1">
@@ -862,7 +988,7 @@ footer{border-top:1px solid var(--rule-soft);padding:clamp(56px,9vh,96px) var(--
         </figure>
         <div class="hairline"></div>
         <h3>STORAGE &amp; TERMINALS</h3>
-        <p>Product held in bonded third-party terminals, inspected and certified before it moves.</p>
+        <p>Product is held in bonded third-party terminals, inspected and certified before it moves.</p>
       </div>
       <div class="ops__col rise" data-d="2">
         <figure class="ops__fig">
@@ -872,7 +998,7 @@ footer{border-top:1px solid var(--rule-soft);padding:clamp(56px,9vh,96px) var(--
         </figure>
         <div class="hairline"></div>
         <h3>SHIPPING &amp; LOGISTICS</h3>
-        <p>Chartering and cargo operations run in-house, from fixture to discharge, with full documentary control.</p>
+        <p>Chartering and cargo operations are handled in-house, from fixture to discharge, with full documentary control.</p>
       </div>
       <div class="ops__col rise" data-d="3">
         <figure class="ops__fig">
@@ -882,7 +1008,7 @@ footer{border-top:1px solid var(--rule-soft);padding:clamp(56px,9vh,96px) var(--
         </figure>
         <div class="hairline"></div>
         <h3>TRADING DESK</h3>
-        <p>Pricing, hedging and settlement anchored in the DMCC — a regulated seat for contracting and banking.</p>
+        <p>Pricing and settlement anchored in the DMCC — a regulated seat for contracting and banking.</p>
       </div>
     </div>
   </div>
@@ -995,7 +1121,7 @@ footer{border-top:1px solid var(--rule-soft);padding:clamp(56px,9vh,96px) var(--
             </a>
           </li>
         </ul>
-        <p class="direct__hours mono">Sunday – Friday · Gulf Standard Time</p>
+        <p class="direct__hours mono">Monday – Friday · Gulf Standard Time</p>
 
         <figure class="map">
           <!-- bbox is centred exactly on the registered office, so the overlaid gold pin
@@ -1017,16 +1143,16 @@ footer{border-top:1px solid var(--rule-soft);padding:clamp(56px,9vh,96px) var(--
       <p class="contact__detail-k rise">Registered detail</p>
       <div class="contact__grid">
         <div class="contact__cell rise" data-d="1">
-          <p class="contact__k">REGISTERED OFFICE</p>
+          <p class="contact__k">Registered office</p>
           <p>Unit BA2245, DMCC Business Centre,<br>Level 1, Jewellery &amp; Gemplex 3,<br>Jumeirah Lakes Towers,<br>Dubai, United Arab Emirates</p>
         </div>
         <div class="contact__cell rise" data-d="2">
-          <p class="contact__k">LICENCE</p>
+          <p class="contact__k">Licence</p>
           <p>DMCC-995887</p>
-          <p style="margin-top:14px;font-size:12.5px;color:#6E6255">Dubai Multi Commodities Centre</p>
+          <p style="margin-top:14px;font-size:12.5px;color:var(--cream-faint)">Dubai Multi Commodities Centre</p>
         </div>
         <div class="contact__cell rise" data-d="3">
-          <p class="contact__k">REGISTRATION</p>
+          <p class="contact__k">Registration</p>
           <p>Ararat Summit Energy FZCO<br>Reg. DMCC203395<br>Est. MMXXV</p>
         </div>
       </div>
@@ -1046,7 +1172,7 @@ footer{border-top:1px solid var(--rule-soft);padding:clamp(56px,9vh,96px) var(--
   </div>
   <p class="footer__wm">ARARAT SUMMIT ENERGY</p>
   <p class="footer__motto">FORTITUDO · FIDES · ENERGIA</p>
-  <p class="footer__meta">DMCC-995887 &nbsp;·&nbsp; Reg. DMCC203395 &nbsp;·&nbsp; Est · MMXXV</p>
+  <p class="footer__meta">DMCC-995887 &nbsp;·&nbsp; Reg. DMCC203395 &nbsp;·&nbsp; Est. MMXXV</p>
   <p class="footer__c">© <span id="yr">2026</span> Ararat Summit Energy FZCO. All rights reserved.</p>
 </footer>
 
